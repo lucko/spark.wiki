@@ -1,5 +1,3 @@
-# The tick loop
-
 Nearly all video games (including Minecraft) are driven by one big program loop. The execution of the server (and the game) is broken down into "ticks".
 
 Every time a "tick" happens, the game server will do a number of things, including:
@@ -48,12 +46,3 @@ Generally:
 Hypothetically, your server could be spending only 20 milliseconds processing *most* ticks (healthy), but then occasionally spend 300 milliseconds processing *some* ticks. (not healthy!) This is what is probably happening if you're experiencing "lag spikes" as opposed to overall bad performance.
 
 If this is the case, the percentages for "sleep" and "tick" are deceiving - as the extreme values are averaged out.
-
-# Diagnosing causes of lag
-
-To diagnose the causes of lag, you need to start to expand the "tick" entry. 
-
-
-
-(more soon :wink: )
-
