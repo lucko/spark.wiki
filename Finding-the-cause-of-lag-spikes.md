@@ -10,7 +10,7 @@ Luckily, spark has two useful tools to workaround this.
 
 In order to identify the cause of the lag spike in a profiling report, we need to be able to separate the "spike" tick from all of the others.
 
-We can use the `/profiler monitoring` command to do this.
+We can use the `/spark monitoring` command to do this.
 
 This command works by first establishing the average tick rate of the server, and then:
 
@@ -20,7 +20,7 @@ This command works by first establishing the average tick rate of the server, an
 
 By default, the threshold is 100% (a 100 percent increase means the tick took twice as long as average).
 
-To enable the monitoring, just run `/profiler monitoring`
+To enable the monitoring, just run `/spark monitoring`
 
 ![](https://i.imgur.com/LWKFnYE.png)
 
@@ -28,7 +28,7 @@ Then, you just have to wait. If the spikes you're experiencing are noticeable in
 
 If the output is just being constantly spammed, it's probably because a threshold of 100% is too low. If there are clear increase values that stick out, try tuning the command to only catch those.
 
-e.g. `/profiler monitoring --threshold 200`
+e.g. `/spark monitoring --threshold 200`
 
 On the other hand, if the output isn't sensitive enough, try a lower threshold.
 
@@ -42,7 +42,7 @@ As you can see, the ticks when the WorldEdit action was executing saw increases 
 
 The output shows that both actions took over 500 milliseconds to complete, but just to be sure they'll be included, I'll use a lower threshold of 400 milliseconds.
 
-I can then run `/profiler start --only-ticks-over 400` - this will start a new profiler, but will only include samples from ticks that took over 400ms to execute.
+I can then run `/spark start --only-ticks-over 400` - this will start a new profiler, but will only include samples from ticks that took over 400ms to execute.
 
 I then ran the same WorldEdit tasks again (to generate a lag spike), and stopped the profiler.
 
