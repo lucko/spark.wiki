@@ -2,6 +2,15 @@ All commands require the `spark` permission.
 
 Note that `/sparkb`, `/sparkv`, and `/sparkc` must be used instead of `/spark` on BungeeCord, Velocity and Forge Client installs respectively. 
 
+### Contents
+
+* [/spark `sampler`](#spark-sampler)
+* [/spark `tps`](#spark-tps)
+* [/spark `tickmonitoring`](#spark-tickmonitoring)
+* [/spark `heapsummary`](#spark-heapsummary)
+* [/spark `heapdump`](#spark-heapdump)
+* [/spark `activity`](#spark-activity)
+
 ___
 #### `/spark sampler`
 Starts a new CPU profiler operation.
