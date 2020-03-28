@@ -1,6 +1,6 @@
 ![](https://i.imgur.com/pkZ1k3R.png)
 
-Welcome to the spark wiki - a list of the available pages is on the right hand side of the page.
+Welcome to the spark wiki - a list of available pages are in the sidebar to the right.
 
 #### Some useful links
 
