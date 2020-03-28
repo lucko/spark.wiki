@@ -42,7 +42,7 @@ As you can see, the ticks when the WorldEdit action was executing saw increases 
 
 The output shows that both actions took over 500 milliseconds to complete, but just to be sure they'll be included, I'll use a lower threshold of 400 milliseconds.
 
-I can then run `/spark start --only-ticks-over 400` - this will start a new profiler, but will only include samples from ticks that took over 400ms to execute.
+I can then run `/spark sampler --only-ticks-over 400` - this will start a new profiler, but will only include samples from ticks that took over 400ms to execute.
 
 I then ran the same WorldEdit tasks again (to generate a lag spike), and stopped the profiler.
 
