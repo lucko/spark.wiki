@@ -49,6 +49,9 @@ ___
 #### `/spark tps`
 Prints information about the servers TPS (ticks per second) rate.
 
+**Permission**
+
+`spark.tps`
 ___
 #### `/spark healthreport`
 Generates a health report for the server.
