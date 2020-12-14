@@ -2,7 +2,7 @@ All commands require the `spark` permission.
 
 The command `/tps` alone can be enabled with the `spark.tps` permission.
 
-Note that `/sparkb`, `/sparkv`, and `/sparkc` must be used instead of `/spark` on BungeeCord, Velocity and Forge Client installs respectively. 
+Note that `/sparkb`, `/sparkv`, and `/sparkc` must be used instead of `/spark` on BungeeCord, Velocity and Forge/Fabric client installations respectively. 
 
 ### Contents
 
