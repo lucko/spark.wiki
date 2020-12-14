@@ -1,3 +1,5 @@
+## spark's CPU Profiler vs others
+
 ### WarmRoast
 
 Whilst the CPU profiler in spark is based on WarmRoast, it has been improved over time and differs from upstream in the following ways:
