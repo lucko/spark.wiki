@@ -1,8 +1,12 @@
 #### Documentation
-* [Installation](https://github.com/lucko/spark/wiki/Installation)
-* [Commands](https://github.com/lucko/spark/wiki/Commands)
+* [Installation](Installation)
+* [Commands](Commands)
 
 #### Guides
 
-* [The tick loop](https://github.com/lucko/spark/wiki/The-tick-loop)
-* [Finding the cause of lag spikes](https://github.com/lucko/spark/wiki/Finding-the-cause-of-lag-spikes)
+* [The tick loop](The-tick-loop)
+* [Finding the cause of lag spikes](Finding-the-cause-of-lag-spikes)
+
+#### Misc
+
+* [spark vs WarmRoast/timings/etc](spark-vs-WarmRoast-timings-etc)
