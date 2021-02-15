@@ -6,7 +6,7 @@ Note that `/sparkb`, `/sparkv`, and `/sparkc` must be used instead of `/spark` o
 
 ### Contents
 
-* [/spark `sampler`](#spark-sampler)
+* [/spark `profiler`](#spark-profiler)
 * [/spark `tps`](#spark-tps)
 * [/spark `tickmonitoring`](#spark-tickmonitoring)
 * [/spark `heapsummary`](#spark-heapsummary)
@@ -14,7 +14,7 @@ Note that `/sparkb`, `/sparkv`, and `/sparkc` must be used instead of `/spark` o
 * [/spark `activity`](#spark-activity)
 
 ___
-#### `/spark sampler`
+#### `/spark profiler`
 Starts a new CPU profiler operation.
 
 **Arguments**
@@ -44,7 +44,7 @@ Starts a new CPU profiler operation.
 * `--only-ticks-over <tick length millis>`
 	* Specifies that entries should only be included if they were part of a tick that took longer than the specified duration to execute.
 * `--include-line-numbers`
-	* Specifies that line numbers of method calls should be recorded and included in the sampler output.
+	* Specifies that line numbers of method calls should be recorded and included in the profiler output.
 ___
 #### `/spark tps`
 Prints information about the servers TPS (ticks per second) rate.
