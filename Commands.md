@@ -1,98 +1,112 @@
-All commands require the `spark` permission.
-
-The command `/tps` alone can be enabled with the `spark.tps` permission.
-
-Note that `/sparkb`, `/sparkv`, and `/sparkc` must be used instead of `/spark` on BungeeCord, Velocity and Forge/Fabric client installations respectively. 
-
 ### Contents
 
 * [/spark `profiler`](#spark-profiler)
 * [/spark `tps`](#spark-tps)
-* [/spark `tickmonitoring`](#spark-tickmonitoring)
+* [/spark `tickmonitor`](#spark-tickmonitor)
+* [/spark `gc`](#spark-gc)
+* [/spark `gcmonitor`](#spark-gcmonitor)
 * [/spark `heapsummary`](#spark-heapsummary)
 * [/spark `heapdump`](#spark-heapdump)
 * [/spark `activity`](#spark-activity)
 
+Note that `/sparkb`, `/sparkv`, and `/sparkc` must be used instead of `/spark` on BungeeCord, Velocity and Forge/Fabric client installations respectively. 
+
 ___
 #### `/spark profiler`
-Starts a new CPU profiler operation.
+The `profiler` subcommand is used to control the spark CPU profiler.
 
-**Arguments**
-* `--info`
-	* Prints information about the active profiler, if present.
-* `--stop`
-	* Ends the current profiling operation, uploads the resultant data, and returns a link to the viewer.
-* `--cancel`
-	* Cancels the current profiling operation, and discards any recorded data without uploading it.
-* `--timeout <timeout>`
-	* Specifies how long the profiler should run before automatically stopping. Measured in seconds.
-	* If left unspecified, the profiler will run indefinitely, until it is stopped
-* `--thread <thread name>`
-	* Specifies the name of the thread to be profiled.
-	* If left unspecified, the profiler will only sample the main "server thread".
-	* The `*` character can be used in place of a name to mark that all threads should be profiled
-* `--regex`
-	* Specifies that the set of threads defined should be interpreted as regex patterns.
-* `--combine-all`
-	* Specifies that all threads should be combined into a single node.
-* `--not-combined`
-	* Specifies that threads from a pool should not be combined into a single node.
-* `--interval <interval>`
-	* Specifies the interval between samples. Measured in milliseconds.
-	* Lower values will improve the accuracy of the results, but may result in server lag.
-	* If left unspecified, a default interval of 10 milliseconds is used.
-* `--only-ticks-over <tick length millis>`
-	* Specifies that entries should only be included if they were part of a tick that took longer than the specified duration to execute.
-* `--include-line-numbers`
-	* Specifies that line numbers of method calls should be recorded and included in the profiler output.
+Requires the permission `spark` or `spark.profiler`.
+
+For basic operation, run:
+* `/spark profiler` to start the profiler in the default operation mode.
+* `/spark profiler --stop` to stop the profiler and view the results.
+* `/spark profiler --info` to check the current status of the profiler.
+
+There are a number of flags which can be used to customize the behaviour of the profiler.
+
+You can use:
+* `/spark profiler --interval <milliseconds>` to start the profiler and sample at the given interval (default is 4)
+* `/spark profiler --thread *` to start the profiler and track all threads.
+* `/spark profiler --thread <thread name>` to start the profiler and only track specific threads.
+* `/spark profiler --only-ticks-over <milliseconds>` to start the profiler, but only record samples from ticks which take longer than the given duration.
+* `/spark profiler --timeout <seconds>` to start the profiler and automatically stop it after x seconds
+* `/spark profiler --regex --thread <thread name pattern>` to start the profiler and only track threads matching the given regex.
+* `/spark profiler --combine-all` to start the profiler but combine all threads under one root node.
+* `/spark profiler --not-combined` to start the profiler but disable grouping threads from a thread pool together.
+* `/spark profiler --force-java-sampler` to start the profiler and force usage of the Java sampler, instead of the async one.
+* `/spark profiler --stop --comment <comment>` to stop the profiler and include the specified comment in the viewer.
+* `/spark profiler --stop --order-by-time` to stop the profiler and order the threads in the viewer by time instead of alphabetically.
+* `/spark profiler --stop --separate-parent-calls` to stop the profiler and separate calls in the viewer if they were invoked by a different parent method. (*deprecated*)
+* `/spark profiler --ignore-sleeping` to start the profiler but ignore sleeping threads. (*deprecated*)
+* `/spark profiler --ignore-native` to start the profiler but ignore sleeping threads. (*deprecated*)
+
 ___
 #### `/spark tps`
-Prints information about the servers TPS (ticks per second) rate.
+The `tps` subcommand prints information about the servers TPS (ticks per second) rate and CPU usage.
 
-**Permission**
+Requires the permission `spark` or `spark.tps`.
 
-`spark.tps`
 ___
 #### `/spark healthreport`
-Generates a health report for the server.
+The `healthreport` subcommand generates a health report for the server, including TPS, CPU, Memory and Disk Usage.
 
-**Arguments**
-* `--memory`
-	* Specifies that additional information about the JVMs memory usage should be included
+Requires the permission `spark` or `spark.healthreport`.
+
+You can use:
+* `/spark healthreport --memory <milliseconds>` to include additional information about the JVMs memory usage
 
 ___
-#### `/spark tickmonitoring`
-Starts/stops the tick monitoring system.
+#### `/spark tickmonitor`
+The `tickmonitor` subcommand controls the tick monitoring system.
 
-**Arguments**
-* `--threshold <percentage increase>`
-	* Specifies the report threshold, measured as a percentage increase from the average tick duration.
-* `--without-gc`
-	* Specifies that GC notifications should not be shown.
+Requires the permission `spark` or `spark.tickmonitor`.
+
+Simply running the command without any extra flags will toggle the system on and off.
+
+You can use:
+* `/spark tickmonitor --threshold <percent>` to start the tick monitor, only reporting ticks which exceed a percentage increase from the average tick duration.
+* `/spark tickmonitor --threshold-tick <milliseconds>` to start the tick monitor, only reporting ticks which exceed the given duration in milliseconds.
+* `/spark tickmonitor --without-gc` to start the tick monitor, and disable reports about GC activity.
+
+___
+#### `/spark gc`
+The `gc` subcommand prints information about the servers GC (garbage collection) history.
+
+Requires the permission `spark` or `spark.gc`.
+
+___
+#### `/spark gcmonitor`
+The `gcmonitor` subcommand controls the GC (garbage collection) monitoring system.
+
+Requires the permission `spark` or `spark.gcmonitor`.
+
+Simply running the command will toggle the system on and off.
 
 ___
 #### `/spark heapsummary`
-Creates a new memory (heap) dump summary, uploads the resultant data, and returns a link to the viewer.
+The `heapsummary` subcommand generates a new memory (heap) dump summary and upload it to the viewer.
 
-**Arguments**
-* `--run-gc-before`
-	* Specifies that before recording data, spark should *suggest* that the system performs garbage collection.
+Requires the permission `spark` or `spark.heapsummary`.
+
+You can use:
+* `/spark heapsummary --run-gc-before` to suggest that the JVM runs the garbage collector before the heap summary is generated. (*deprecated*)
 
 ___
 #### `/spark heapdump`
-Creates a new heapdump (.hprof snapshot) file and saves to the disk.
+The `heapdump` subcommand generates a new heapdump (.hprof snapshot) file and saves to the disk.
 
-**Arguments**
-* `--run-gc-before`
-	* Specifies that before recording data, spark should *suggest* that the system performs garbage collection.
-* `--include-non-live`
-	* Specifies that "non-live" objects should be included. (objects that are not reachable from others)
-* `--xz`
-	* Compress the heap dump with LZMA2 (`.xz`) compression. (slower than gzip but a better compression ratio)
-* `--lzma`
-	* Compress the heap dump with LZMA (`.lzma`) compression. (prefer xz compression over this)
-* `--gzip`
-	* Compress the heap dump with gzip (`.gz`) compression. (faster than LZMA2 but a worse compression ratio)
+Requires the permission `spark` or `spark.heapdump`.
+
+You can use:
+* `/spark heapdump --compress <type>` to specify that the heapdump should be compressed using the given type. The supported types are gzip, xz and lzma.
+* `/spark heapdump --include-non-live` to specify that "non-live" objects (objects that are not reachable and are eligible for garbage collection) should be included. (*deprecated*)
+* `/spark heapdump --run-gc-before` to suggest that the JVM runs the garbage collector before the heap dump is generated. (*deprecated*)
+
 ___
 #### `/spark activity`
-Prints information about recent activity performed by the plugin.
+The `activity` subcommand prints information about recent activity performed by spark.
+
+Requires the permission `spark` or `spark.activity`.
+
+You can use:
+* `/spark activity --page <page no>` to view a specific page.
