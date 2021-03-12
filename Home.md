@@ -1,4 +1,4 @@
-![](https://i.imgur.com/pkZ1k3R.png)
+![](https://i.imgur.com/cJ4sYV5.png)
 
 ### The spark wiki has moved to a new home on [spark's website](https://spark.lucko.me/docs).
 
