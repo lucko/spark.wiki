@@ -2,7 +2,10 @@
 
 Welcome to the spark wiki - a list of available pages are in the sidebar to the right.
 
-#### Some useful links
+### The spark wiki has moved to a new home on [spark's website](https://spark.lucko.me/docs).
 
-* [Development Builds](https://ci.lucko.me/job/spark/)
-* [Discord](https://discord.gg/PAGT2fu)
+➡️ ​ [**Click here**](https://spark.lucko.me/docs) to go directly to the documentation homepage.
+
+___
+
+If you arrived here through a link on another website or resource, please let the author know that the link has changed. Thanks! 😃
