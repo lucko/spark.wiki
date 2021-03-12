@@ -1,12 +1,1 @@
-### Documentation
-* [Installation](Installation)
-* [Commands](Commands)
-
-### Guides
-
-* [The tick loop](The-tick-loop)
-* [Finding the cause of lag spikes](Finding-the-cause-of-lag-spikes)
-
-### Misc
-
-* [spark vs WarmRoast/timings/etc](spark-vs-WarmRoast-timings-etc)
+The spark wiki has moved to a new home on [spark's website](https://spark.lucko.me/docs).
